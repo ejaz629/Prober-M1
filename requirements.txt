@@ -1,0 +1,15 @@
+# Slim runtime dependencies for Prober-M1 CLI & HTTP microservice
+requests>=2.32.0
+beautifulsoup4>=4.13.0
+regex>=2024.11.6
+python-dotenv>=1.0.1
+tiktoken>=0.9.0
+openai>=1.68.2
+google-auth>=2.38.0
+Flask>=3.1.0
+gunicorn>=23.0.0
+
+# Optional SDKs (Claude & Gemini Carbon/Argon already work via requests without these):
+# anthropic>=0.40.0
+# google-genai>=1.0.0
+# sec-gemini>=3.5.1
