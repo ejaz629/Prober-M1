@@ -1,0 +1,31 @@
+services:
+  prober-m1:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      # Set INSTALL_SECGEMINI=1 if you want sec-gemini SDK baked into the image
+      args:
+        INSTALL_SECGEMINI: "0"
+    image: prober-m1:latest
+    container_name: prober-m1
+    restart: unless-stopped
+    # Bind strictly to localhost (never expose publicly)
+    ports:
+      - "127.0.0.1:8090:8090"
+    env_file:
+      - .env
+    environment:
+      # Default model for the HTTP API (switch to qwen4, openai, claude, carbon, argon, etc.)
+      PROBER_DEFAULT_AI_MODEL: "${PROBER_DEFAULT_AI_MODEL:-openai}"
+      PROBER_CACHE_DB: "/data/prober_cache.sqlite3"
+      # Reach a local vLLM / Qwen4 server running on the Ubuntu host from inside Docker:
+      LOCAL_LLM_BASE_URL: "${DOCKER_LOCAL_LLM_BASE_URL:-http://host.docker.internal:8000/v1}"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - prober_cache:/data
+      # Optional: uncomment to pass Google Cloud ADC credentials for Vertex AI (carbon/argon)
+      # - "${HOME}/.config/gcloud:/home/prober/.config/gcloud:ro"
+
+volumes:
+  prober_cache:

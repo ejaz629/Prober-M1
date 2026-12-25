@@ -1,0 +1,11 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Python / IDE / OS / local cache
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+prober_cache.sqlite3*

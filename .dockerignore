@@ -1,0 +1,37 @@
+# Never copy secrets, virtualenvs, git metadata, or evaluation datasets into the image
+.env
+.env.*
+!.env.example
+.git
+.gitignore
+.idea
+.venv
+.DS_Store
+__pycache__
+*.py[cod]
+*.sqlite3
+*.sqlite3-*
+*.jsonl
+*.txt
+!requirements.txt
+*.pdf
+*.eps
+*.csv
+
+# Exclude standalone benchmark / plotting scripts from container build context
+BarGraph2.py
+EVAL_*.py
+Evaluate_*.py
+Generate_*.py
+Gnerate_*.py
+RESULTS_*.py
+Results_*.py
+gpt5-reason.py
+manual_validation_*.py
+processing_time.py
+prospector_comparison.py
+stats.py
+timeline_events_analysis.py
+vfcFinder_*.py
+vfcfinder_*.py
+diverse ecosystems for fix
